@@ -6,7 +6,7 @@
 #define DIM 50
 
 int lista(char*);
-int cambio_cartella();
+/*int cambio_cartella();*/
 
 int main(int argc, char** argv){
 	char directory[DIM + 1];
@@ -19,26 +19,25 @@ int main(int argc, char** argv){
 		printf("%s\n", argv[1]);	//solo per controllo, da cancellare
 	}
 
-	printf("Scegliere operazione da fare:\n") //scrivere tutte le operazioni
+	printf("Scegliere operazione da fare:\n"); //scrivere tutte le operazioni
 	printf("- lista contenuto\n");
 	printf("- cambia cartella\n");
 	printf("- crea file\n");
 	printf("- modifica file\n");
-	scanf("%d\n", &user);
+	scanf("%d", &user);
 
 	switch (user){
 		case 1: 
 			lista(argv[1]);
 			break;
-		case 2:
+		/*case 2:
 			cambio_cartella();
 			break;
 		case 3:
-			//aggiungere tutte le operazioni
+			//aggiungere tutte le operazioni*/
 	}
 
 
-	lista(argv[1]);
 	return 1;
 }
 
@@ -67,6 +66,23 @@ int lista(char* percorso) {
 
 int cambio_cartella(){
 	char percorso[DIM + 1];
+	char p;
+	int i, cont;
+	cont = 0;
+	for (i = 0; i < (DIM + 1); i++){
+		percorso[i] = NULL;
+	}
 	printf("Inserire il percorso della cartella desiderata: ");
 	scanf("%s", &percorso);
+
+	for (i = 0; i < (DIM + 1); i++){
+		if (percorso[i])
+			cont++;
+	}
+	p = realloc(percorso, cont * sizeof(char));
+	if (p == NULL){
+		printf("Errore allocazione memoria\n");
+		return -1;
+	}
+	strcpy()
 }
